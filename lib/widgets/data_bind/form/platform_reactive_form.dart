@@ -486,7 +486,7 @@ class PlatformReactiveForm extends StatelessWidget {
       children: children,
     );
 
-    final KeyboardActions keyboardActions = KeyboardActions.done(
+    final KeyboardActions keyboardActions = KeyboardActions(
         child: SingleChildScrollView(child: widgets));
 
     return [
