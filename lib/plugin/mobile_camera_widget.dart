@@ -904,7 +904,7 @@ class _MobileCameraWidgetState extends State<MobileCameraWidget>
       if (mounted) {
         setState(() {});
       }
-      _showInSnackBar('Video recorded to ${await xfile.name()}');
+      _showInSnackBar('Video recorded to ${xfile.name}');
       _startVideoPlayer();
 
       return xfile;
@@ -1041,7 +1041,7 @@ class _MobileCameraWidgetState extends State<MobileCameraWidget>
     }
     XFile? current = mediaFileController.current;
     final VideoPlayerController vController =
-    VideoPlayerController.file(File(current!.uri));
+    VideoPlayerController.file(File(current!.path));
 
     videoPlayerListener = () {
       if (videoController != null) {
@@ -1102,7 +1102,7 @@ class _MobileCameraWidgetState extends State<MobileCameraWidget>
           videoController?.dispose();
           videoController = null;
         });
-        _showInSnackBar('Picture saved to ${xfile.uri}');
+        _showInSnackBar('Picture saved to ${xfile.path}');
       }
       return xfile;
     } on CameraException catch (e) {
@@ -1116,7 +1116,7 @@ class _MobileCameraWidgetState extends State<MobileCameraWidget>
     if (widget.onData != null) {
       if (current != null) {
         var data = await current.readAsBytes();
-        widget.onData!(data, current.getExtension()!.toString());
+        widget.onData!(data, current.mimeType!.toString());
       }
     }
     if (widget.onFile != null) {

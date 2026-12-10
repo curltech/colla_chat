@@ -33,7 +33,7 @@ extension PlatformStyleWidget<T extends Widget> on T {
     Color? color,
     BorderRadius borderRadius = defaultBorderRadius,
     bool frosted = false,
-    Clip clipBehaviour = Clip.antiAlias,
+    Clip clipBehavior = Clip.antiAlias,
     TileMode tileMode = TileMode.clamp,
     CustomClipper<RRect>? clipper,
     AlignmentGeometry? alignment,
@@ -70,7 +70,7 @@ extension PlatformStyleWidget<T extends Widget> on T {
             tintColor: color,
             tileMode: tileMode,
             frosted: frosted,
-            clipBehaviour: clipBehaviour,
+            clipBehavior: clipBehavior,
             clipBorderRadius: borderRadius,
             clipper: clipper);
       case PlatformStyle.glassKit:
@@ -131,7 +131,7 @@ extension PlatformStyleWidget<T extends Widget> on T {
             tintColor: color,
             tileMode: tileMode,
             frosted: frosted,
-            clipBehaviour: clipBehaviour,
+            clipBehavior: clipBehavior,
             clipBorderRadius: borderRadius,
             clipper: clipper);
     }

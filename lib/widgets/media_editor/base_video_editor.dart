@@ -19,7 +19,7 @@ class BaseVideoEditor {
       base.TrimSliderStyle? trimStyle,
       int defaultCoverThumbnailQuality = 10,
       double? aspectRatio}) {
-    editor = base.VideoEditorController.file(XFile.fileSystem(path:videoInputPath),
+    editor = base.VideoEditorController.file(XFile(videoInputPath),
         minDuration: minDuration,
         maxDuration: maxDuration,
         coverStyle: coverStyle,

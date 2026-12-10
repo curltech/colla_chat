@@ -33,7 +33,7 @@ class MediaFileWidgetState extends State<MediaFileWidget> {
   }
 
   Future<Widget> _buildMediaImageWidget(XFile mediaFile) async {
-    String? mimeType = mediaFile.getExtension();
+    String? mimeType = mediaFile.mimeType;
     if (mimeType == ChatMessageMimeType.jpeg.name) {
       Uint8List? data = await mediaFile.readAsBytes();
 
@@ -45,7 +45,7 @@ class MediaFileWidgetState extends State<MediaFileWidget> {
     }
     if (mimeType == ChatMessageMimeType.mp4.name) {
       Uint8List? data =
-          await VideoUtil.getByteThumbnail(srcFile: await mediaFile.name());
+          await VideoUtil.getByteThumbnail(srcFile: mediaFile.name);
 
       return ImageUtil.buildMemoryImageWidget(
         data!,
@@ -63,7 +63,7 @@ class MediaFileWidgetState extends State<MediaFileWidget> {
     int i = 0;
     for (XFile mediaFile in widget.mediaFileController.data.value) {
       int index = i;
-      String? mimeType = mediaFile.getExtension();
+      String? mimeType = mediaFile.mimeType;
       var chip = GestureDetector(
           onTap: () async {
             widget.mediaFileController.setCurrentIndex = index;

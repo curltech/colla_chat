@@ -442,7 +442,7 @@ class MessageWidget {
             chatMessage.messageId!, chatMessage.title);
         if (filename != null) {
           ShareUtil.share(
-            files: [XFile.fileSystem(path:filename)],
+            files: [XFile(filename)],
             text: chatMessage.content,
             subject: chatMessage.contentType,
             sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,

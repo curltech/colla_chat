@@ -13,7 +13,7 @@ extension GlassWidget<T extends Widget> on T {
     Color tintColor = Colors.white,
     bool frosted = false,
     BorderRadius clipBorderRadius = BorderRadius.zero,
-    Clip clipBehaviour = Clip.antiAlias,
+    Clip clipBehavior = Clip.antiAlias,
     TileMode tileMode = TileMode.clamp,
     CustomClipper<RRect>? clipper,
   }) {
@@ -27,7 +27,7 @@ extension GlassWidget<T extends Widget> on T {
             tintColor: tintColor,
             tileMode: tileMode,
             frosted: frosted,
-            clipBehaviour: clipBehaviour,
+            clipBehavior: clipBehavior,
             clipBorderRadius: clipBorderRadius,
             clipper: clipper));
   }
@@ -51,7 +51,7 @@ class GlassContainer extends StatelessWidget {
 
   final BorderRadius clipBorderRadius;
 
-  final Clip clipBehaviour;
+  final Clip clipBehavior;
 
   final TileMode tileMode;
 
@@ -66,7 +66,7 @@ class GlassContainer extends StatelessWidget {
       this.tintColor = Colors.white,
       this.frosted = true,
       this.clipBorderRadius = BorderRadius.zero,
-      this.clipBehaviour = Clip.antiAlias,
+      this.clipBehavior = Clip.antiAlias,
       this.tileMode = TileMode.clamp,
       this.clipper,
       required this.child});
@@ -83,7 +83,7 @@ class GlassContainer extends StatelessWidget {
             tintColor: tintColor,
             tileMode: tileMode,
             frosted: frosted,
-            clipBehaviour: clipBehaviour,
+            clipBehavior: clipBehavior,
             clipBorderRadius: clipBorderRadius,
             clipper: clipper));
   }

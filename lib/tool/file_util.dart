@@ -179,7 +179,7 @@ class FileUtil {
     );
 
     for (var file in files) {
-      XFile xfile = XFile.fileSystem(path: file.path!);
+      XFile xfile = XFile(file.path!);
       xfiles.add(xfile);
     }
 
@@ -382,7 +382,7 @@ class FileUtil {
       shortcuts: shortcuts,
     );
     if (path != null) {
-      return XFile.fileSystem(path: path);
+      return XFile(path);
     }
 
     return null;
@@ -670,8 +670,8 @@ class FileUtil {
 
   static Future<Map<String, dynamic>> toJson(XFile file) async {
     Map<String, dynamic> json = {};
-    json['path'] = file.uri;
-    json['name'] = await file.name();
+    json['path'] = file.path;
+    json['name'] = file.name;
     json['mimeType'] = extension(json['name']);
     json['length'] = file.length();
     json['lastModified'] = file.lastModified();
@@ -692,7 +692,7 @@ class FileUtil {
     String path = p.join(dir.path, name);
     await FileUtil.writeTempFileAsBytes(content,
         extension: mimeType, filename: name);
-    XFile file = XFile.fileSystem(path: path);
+    XFile file = XFile(path);
 
     return file;
   }

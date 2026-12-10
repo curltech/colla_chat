@@ -51,7 +51,7 @@ class _LinuxCameraWidgetState extends State<LinuxCameraWidget> {
     var name = StringUtil.uuid();
     String? filename = await FileUtil.writeTempFileAsBytes(bytes,
         extension: 'jpg', filename: name);
-    XFile xfile = XFile.fileSystem(path: filename!);
+    XFile xfile = XFile(filename!);
     mediaFileController.add(xfile);
     if (mounted) {
       DialogUtil.info(
@@ -127,7 +127,7 @@ class _LinuxCameraWidgetState extends State<LinuxCameraWidget> {
     if (widget.onData != null) {
       if (current != null) {
         var data = await current.readAsBytes();
-        widget.onData!(data, current.getExtension()!);
+        widget.onData!(data, current.mimeType!);
       }
     }
     if (widget.onFile != null) {

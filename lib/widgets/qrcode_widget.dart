@@ -107,7 +107,7 @@ class _QrcodeWidgetState extends State<QrcodeWidget> {
   Future<void> _share(String filename) async {
     final box = context.findRenderObject() as RenderBox?;
     ShareUtil.share(
-      files: [XFile.fileSystem(path: filename)],
+      files: [XFile(filename)],
       sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
     );
   }

@@ -326,7 +326,7 @@ class ImageUtil {
     bool toRgb = true,
     int numberOfColors = 128,
   }) async {
-    XFile imageFile = XFile.fileSystem(path: filename);
+    XFile imageFile = XFile(filename);
     CompressObject compressObject = CompressObject(
         imageXFile: imageFile,
         //image
@@ -460,13 +460,13 @@ class ImageUtil {
     if (image != null) {
       var path =
       await FileUtil.writeTempFileAsBytes(image, extension: extension);
-      xfile = XFile.fileSystem(path: path!);
+      xfile = XFile(path!);
     }
     if (xfile != null) {
       int? length = await xfile.length();
       if (length != null && length > 10240) {
         // double quality = 10240 * 100 / length;
-        String? filename = await xfile.name();
+        String? filename = xfile.name;
         XFile? file = await compress(filename: filename!, path: dir.path);
         avatar = await file?.readAsBytes();
       } else {

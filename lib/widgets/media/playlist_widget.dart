@@ -344,14 +344,14 @@ class MediaSourceController extends DataListController<PlatformMediaSource> {
       if (xfiles != null && xfiles.isNotEmpty) {
         List<PlatformMediaSource>? mediaSources;
         for (var xfile in xfiles) {
-          String? extension = FileUtil.extension(xfile.getExtension().toString());
+          String? extension = FileUtil.extension(xfile.mimeType!);
           if (extension == null) {
             continue;
           }
           bool? contain = allowedExtensions.contains(extension);
           if (contain) {
             PlatformMediaSource? mediaSource =
-                await addMediaFile(filename: xfile.getExtension().toString());
+                await addMediaFile(filename: xfile.mimeType!);
             if (mediaSource != null) {
               mediaSources ??= [];
               mediaSources.add(mediaSource);

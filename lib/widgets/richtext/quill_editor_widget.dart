@@ -152,7 +152,7 @@ class _QuillEditorWidgetState extends State<QuillEditorWidget> {
     if (result == null || result.isEmpty) {
       return null;
     }
-    final filename = await result.first.name();
+    final filename = result.first.name;
 
     return filename;
   }
@@ -164,7 +164,7 @@ class _QuillEditorWidgetState extends State<QuillEditorWidget> {
     if (result == null || result.isEmpty) {
       return null;
     }
-    final filename = await result.first.name();
+    final filename = result.first.name;
 
     return filename;
   }
@@ -176,7 +176,7 @@ class _QuillEditorWidgetState extends State<QuillEditorWidget> {
     if (result == null || result.isEmpty) {
       return null;
     }
-    final filename = await result.first.name();
+    final filename = result.first.name;
 
     return filename;
   }

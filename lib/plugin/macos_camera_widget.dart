@@ -330,7 +330,7 @@ class MacosCameraWidgetState extends State<MacosCameraWidget> {
               videoData.bytes!.toList(),
               filename: StringUtil.uuid(),
               extension: ChatMessageMimeType.mp4.name);
-          XFile xfile = XFile.fileSystem(path: filename!);
+          XFile xfile = XFile(filename!);
           mediaFileController.add(xfile);
           if (mounted) {
             DialogUtil.info(
@@ -367,7 +367,7 @@ class MacosCameraWidgetState extends State<MacosCameraWidget> {
             imageData.bytes!.toList(),
             filename: StringUtil.uuid(),
             extension: ChatMessageMimeType.jpeg.name);
-        XFile xfile = XFile.fileSystem(path: filename!);
+        XFile xfile = XFile(filename!);
         mediaFileController.add(xfile);
         if (mounted) {
           DialogUtil.info(
@@ -408,7 +408,7 @@ class MacosCameraWidgetState extends State<MacosCameraWidget> {
     if (widget.onData != null) {
       if (current != null) {
         var data = await current.readAsBytes();
-        widget.onData!(data, current.getExtension().toString());
+        widget.onData!(data, current.mimeType!);
       }
     }
     if (widget.onFile != null) {

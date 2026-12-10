@@ -275,7 +275,7 @@ class MoreMessageInput extends StatelessWidget {
       if (xfiles.isNotEmpty) {
         for (var xfile in xfiles) {
           Uint8List? data = await xfile.readAsBytes();
-          String? title = await xfile.name();
+          String? title = xfile.name;
           String? mimeType = title ?? FileUtil.mimeType(title!);
           String mainMimeType = FileUtil.mainMimeType(mimeType!);
           ChatMessageContentType? contentType = StringUtil.enumFromString(
@@ -336,8 +336,8 @@ class MoreMessageInput extends StatelessWidget {
       });
       if (mediaFile != null) {
         data = await mediaFile!.readAsBytes();
-        filename = await mediaFile!.name();
-        mimeType = FileUtil.mimeType(filename!);
+        filename =  mediaFile!.name;
+        mimeType = FileUtil.mimeType(filename);
       }
     }
 
@@ -440,8 +440,8 @@ class MoreMessageInput extends StatelessWidget {
       for (var xfile in xfiles) {
         Uint8List data = await xfile.readAsBytes();
         // Uint8List? thumbnail = await ImageUtil.compressThumbnail(xfile: xfile);
-        String? filename = await xfile.name();
-        String? mimeType = FileUtil.mimeType(filename!);
+        String? filename = xfile.name;
+        String? mimeType = FileUtil.mimeType(filename);
         mimeType = mimeType ?? 'text/plain';
         await chatMessageController.send(
             title: filename,
